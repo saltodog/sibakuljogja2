@@ -1,0 +1,6 @@
+cream: #fff7bc
+ijo: #d7f2d3
+mulai dari sini: #748560
+warna dashboard: #b9e9a3
+tombol dashboard: #89d567
+text button sidebar: #3c4a2c

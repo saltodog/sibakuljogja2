@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SiBakul Jogja</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            background-color: #DFF0D8;
+        }
+        .sidebar {
+            background-color: #c0eca4;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .menu-item {
+            background-color: #8CC97E;
+            color: white;
+            border: none;
+            text-align: left;
+        }
+        .menu-item:hover {
+            background-color: #74A560;
+        }
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .banner {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .card-custom {
+            background-color: #fff7bc;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .navbar {
+            background-color: #fff7bc;
+        }
+        .btn-custom {
+            border-color: #89d567 !important;
+            background-color: #89d567 !important;
+            color: #3c4a2c !important;
+            box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+            padding: 12px 16px;
+            text-align: center;
+            display: flex;
+            text-decoration: none;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-custom:hover{
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .clicked {
+            background-color: #3c4a2c !important; 
+            color: #89d567 !important;
+        }
+        .icon-btn {
+            width: 20px;  
+            height: 20px;
+        }
+        .btn-card {
+            background-color: #748560;
+            color: white;
+            border: none;
+        }
+        .btn-card:hover {
+            background-color: #5f6b4d;
+            color: white;
+            text-decoration: none;
+        }
+
+        .form-container {
+            background-color: #f8fef3;
+            border: 1px solid #dee2e6;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem; 
+        }
+        .form-header {
+            background-color: #e8c74a;
+            padding: 1rem 1.5rem;
+            color: #3e3305;
+        }
+        .form-header h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .header-logo {
+            height: 45px;
+        }
+        .info-section {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .info-section strong {
+            color: #333;
+        }
+        .info-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .btn-register-product {
+            background-color: #79c57f;
+            border: none;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.2s;
+        }
+        .btn-register-product:hover {
+            background-color: #69b470;
+            color: white;
+        }
+        .schedule-title {
+            font-weight: 600;
+            color: #333;
+        }
+        .schedule-card {
+            background-color: white;
+            border: 1px solid #f0f0f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-weight: 600;
+            color: #495057;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .quota-text {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #6c757d;
+        }
+
+        .dashboard-card {
+            background-color: #fffff0; 
+            border: 1px solid #e0e0d1;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .dashboard-card .card-header {
+            background-color: #e8c74a; 
+            border-bottom: none;
+            padding: 0.75rem 1.25rem;
+            color: #3e3305;
+            font-weight: 600;
+        }
+        .dashboard-card .card-header-icon {
+            height: 30px;
+        }
+        .dashboard-card .card-body {
+            padding: 1.25rem;
+        }
+        .radar-chart-placeholder {
+            max-width: 220px;
+            margin: 0.5rem auto 1.5rem auto;
+            display: block;
+        }
+        .data-list .list-group-item {
+            background-color: #fff;
+            border: 1px solid #f0f0e1;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem !important;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+        .data-list .list-group-item .badge {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .section-subtitle {
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+        .info-text-dashboard {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .dashed-box {
+            border: 2px dashed #adb5bd;
+            border-radius: 0.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #adb5bd;
+            cursor: pointer;
+            padding: 0.75rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .dashed-box:hover {
+            background-color: #e9f5e9;
+            color: #6c757d;
+            border-color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Header -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid d-flex align-items-center justify-content-between">
+                <a class="navbar-brand me-auto" href="#">
+                    <img src="assets/img/sibakul_logo.png" alt="SiBakul Logo" height="25">
+                </a>
+        
+                <div class="d-flex align-items-center">
+                    <div class="dropdown me-2">
+                        <a class="dropdown-toggle text-decoration-none text-dark d-flex align-items-center" href="#" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                            🌐 English
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+                            <li><a class="dropdown-item" href="#">🇮🇩 Bahasa Indonesia</a></li>
+                            <li><a class="dropdown-item" href="#">🇺🇸 English</a></li>
+                        </ul>
+                    </div>
+        
+                    <a href="umkm-login.html" class="btn btn-danger btn-sm">Log Out</a>
+                </div>
+            </div>
+        </nav>
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar text-center">
+            <img src="assets/img/akase.jpg" alt="Profile" class="profile-img">
+            <h5 class="mt-2">Hi, Akase Akari</h5>
+            <p>ID SiBakul: 58984532</p>
+            
+            <div class="d-flex gap-2 mt-3">
+                <a type="submit" href="profil.html" class="btn text-center fw-semibold btn-custom w-50 mt-3">Profil</a>
+                <a type="submit" href="akun.html" class="btn fw-semibold btn-custom w-50 mt-3">Akun</a>
+                    </div>
+                    <p></p>
+            <a href="dashboard.html" class="btn fw-semibold btn-custom menu-item w-100 mb-2">
+                <img src="assets/img/icons/home.png" class="icon-btn">
+                Dashboard
+            </a>
+            <a class="btn fw-semibold btn-custom clicked menu-item w-100 mb-2">
+                <img src="assets/img/icons/fitur-ijo.png" class="icon-btn">
+                Fitur Utama
+            </a>
+            <a href="market-hub.html" class="btn fw-semibold btn-custom menu-item w-100 mb-2">
+                <img src="assets/img/icons/market.png" class="icon-btn">
+                Market Hub
+            </a>
+            <a href="list-kelengkapan-data.html" class="btn fw-semibold btn-custom menu-item w-100 mb-2">
+                <img src="assets/img/icons/list.png" class="icon-btn">
+                List Kelengkapan Data
+            </a>
+            <a href="cek-keanggotaan.html" class="btn fw-semibold btn-custom menu-item w-100 mb-2">
+                <img src="assets/img/icons/cek.png" class="icon-btn">
+                Cek Keanggotaan
+            </a>
+            <a href="isi-data.html" class="btn fw-semibold btn-custom menu-item w-100 mb-2">
+                <img src="assets/img/icons/prog.png" class="icon-btn">
+                Progress Isi Data
+            </a>
+            <a href="info-terbaru.html" class="btn fw-semibold btn-custom menu-item w-100 mb-2">
+                <img src="assets/img/icons/info.png" class="icon-btn">
+                Info Terbaru
+            </a>
+                
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 p-4">
+
+             <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            
+            <h2>Fitur Utama</h2>
+
+            <div class="col-3">
+                <input type="text" class="form-control" placeholder="Search Project">
+            </div>
+
+        </div>
+
+        <hr>
+
+            <!-- Section Title -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <h5>Konsultasi</h5>
+                <a href="#" class="text-success">See All</a>
+            </div>
+
+            <!-- Cards -->
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="card card-custom">
+                        <img src="assets/img/rantika.png" class="card-img-top">
+                        <div class="card-body">
+                            <h6 class="card-title">Kak Rantika</h6>
+                            <p class="card-text text-muted">Kompetensi:</p>
+                             <ol class="card-text text-muted ps-3">
+                                <li>Pelaksana Ekspor</li>
+                                <li>Konsultan Perkoperasian</li>
+                                <li>igital Marketing</li>
+                                <li>Kewirausahaan Industri</li>
+                                <li>ustomer Service</li>
+                                <li>Pendamping UMKM</li>
+                                <li>Manajer Pengelola Lembaga Pendamping UMKM</li>
+                                <li>Instruktur Penylia (level 4)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card card-custom">
+                        <img src="assets/img/romli.png" class="card-img-top">
+                        <div class="card-body">
+                            <h6 class="card-title">Kak Romli</h6>
+                            <p class="card-text text-muted">Kompetensi:</p>
+                             <ol class="card-text text-muted ps-3">
+                                <li>Instruktur Penyelia</li>
+                                <li>Pendamping UMKM</li>
+                                <li>Konsultan Peroperasian</li>
+                                <li>Pendamping Perkoperasian</li>
+                                <li>Digital Marketing</li>
+                                <li>Customer Service</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card card-custom">
+                        <img src="assets/img/anto.png" class="card-img-top">
+                        <div class="card-body">
+                            <h6 class="card-title">Kak anto</h6>
+                            <p class="card-text text-muted">Kompetensi</p>
+                             <ol class="card-text text-muted ps-3">
+                                <li>Konsultan Perkoperasian</li>
+                                <li>Digital Marketing</li>
+                                <li>Kewirausahaan Industri</li>
+                                <li>Customer Service</li>
+                                <li>Pendamping UMKM</li>
+                                <li>Manajer Pengelola Lembaga Pendamping UMKM</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card card-custom">
+                        <img src="assets/img/fitri.png" class="card-img-top">
+                        <div class="card-body">
+                            <h6 class="card-title">Kak Fitri</h6>
+                            <p class="card-text text-muted">Kompetensi</p>
+                             <ol class="card-text text-muted ps-3">
+                                <li>Training Pelatihan KKNI Level 3</li>
+                                <li>Instruktur Penyelia (Level4)</li>
+                                <li>Konsultan Ekspor</li>
+                                <li>Pendamping UMKM</li>
+                                <li>Kewirausahaan Industri</li>
+                                <li>Digital Marketing</li>
+                                <li>Customer Service1</li>
+                                <li>Sertifikat Perawatan Badan</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="container-fluid p-3 p-md-4">
+
+    <div class="form-container">
+        <div class="form-header d-flex justify-content-between align-items-center">
+            <h4>Layanan Foto Produk</h4>
+            <img src="https://sibakuljogja.jogjaprov.go.id/public/images/logo-sibakul.png" alt="Logo SiBakul" class="header-logo">
+        </div>
+        <div class="p-3 p-md-4">
+            <div class="row">
+                <div class="col-lg-7 info-section">
+                    <p>Layanan studio foto dimaksudkan untuk mendukung UKM dalam membuat konten pemasaran yang berkualitas. Untuk ketertiban silahkan klik DAFTAR STUDIO pada jadwal dibawah</p>
+                    <strong>Syarat:</strong>
+                    <ul>
+                        <li>- Produk adalah yang (akan) dijual di markethub</li>
+                        <li>- Membawa properti produk sendiri yang diperlukan</li>
+                        <li>- UKM tiba dilokasi maksimal 15 menit sebelum waktu pemotretan untuk keperluan berkordinasi konsep dan kebutuhan pemotretan</li>
+                    </ul>
+                    <strong>waktu pelayanan:</strong>
+                    <p class="mb-0">senin - kamis jam 08.00 - 15.00</p>
+                    <p class="mb-0">jumat 08.00 - 11.00</p>
+                    <strong>waktu istirahat:</strong>
+                    <p class="mb-0">11.30 - 13.00</p>
+                </div>
+                <div class="col-lg-5">
+                    <a href="#" class="btn btn-register-product w-100 d-block">Daftar Foto Produk</a>
+                    <div class="dashed-box w-100 text-center mt-3 p-3">+</div>
+                </div>
+            </div>
+            <h5 class="mt-4 pt-3 schedule-title">Jadwal Layanan Foto Produk</h5>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Senin Pagi</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Selasa Pagi</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Rabu Pagi</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Kamis Pagi</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Jumat Pagi</span><span class="quota-text">Sisa Kuota 5</span></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Senin Siang</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Selasa Siang</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Rabu Siang</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Kamis Siang</span><span class="quota-text">Sisa Kuota 5</span></div>
+                    <div class="schedule-card d-flex justify-content-between align-items-center mb-3"><span>Jumat Siang</span><span class="quota-text">Sisa Kuota 5</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-5">
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span>Rapor Saya</span><img src="assets/img/raporsaya.png" alt="Icon" class="card-header-icon"></div>
+                <div class="card-body">
+                    <p class="info-text-dashboard">Silahkan akses layanan konsultasi untuk memahami skor kelas binaan terkondisi usaha anda</p>
+                    <img src="assets/img/nilaikompetensi.png" alt="Radar Chart" class="">
+                    <p><strong>Kelas Pembinaan : Kelas 1</strong></p>
+                    <div class="list-group data-list">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">Skor Kelas <span class="badge bg-secondary">133</span></div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">Skor Kelembagaan <span class="badge bg-secondary">10</span></div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">Skor Keuangan <span class="badge bg-secondary">15</span></div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">Skor Pemasaran <span class="badge bg-secondary">46</span></div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">Skor Pemasaran Online <span class="badge bg-secondary">22</span></div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">Skor Produksi <span class="badge bg-secondary">23</span></div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">Skor SDM <span class="badge bg-secondary">17</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span>Pasar Luar Negeri</span><img src="assets/img/pasarluarnegeri.png" alt="Icon" class="card-header-icon"></div>
+                <div class="card-body">
+                    <p class="section-subtitle">Produk MarketHUB Ekspor</p>
+                    <ol class="info-text-dashboard ps-3"><li>Untuk pengajuan dilakukan melalui kurasi markethub.</li><li>Produk yang lolos kurasi akan dapat diikutkan pada Markethub Ekspor.</li><li>Deskripsi produk ekspor harus dalam bahasa inggris.</li></ol>
+                    <p class="section-subtitle mt-3">Nama Produk</p>
+                    <div class="info-text-dashboard p-2 bg-light rounded">Belum ada Produk terdaftar</div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span>Pelatihan</span><img src="assets/img/pelatihan.png" alt="Icon" class="card-header-icon"></div>
+                <div class="card-body">
+                    <p class="section-subtitle">Pelatihan yang akan dilaksanakan :</p>
+                    <div class="info-text-dashboard p-2 bg-light rounded">Belum ada Pelatihan</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span>Pengajuan Kurasi</span></div>
+                <div class="card-body"><div class="dashed-box">+</div></div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span>SiBakul MarketHUB</span><img src="assets/img/markethub.png" alt="Icon" class="card-header-icon"></div>
+                <div class="card-body">
+                    <p class="section-subtitle">Produk Lolos Kurasi</p><p class="info-text-dashboard">Produk yang lolos kurasi markethub dapat diikutkan pada fasilitasi Free Ongkir, Pasar Kotagede YIA (Bandara), SMESCO Jakarta, dan Pasar Expor</p>
+                    <p class="section-subtitle mt-3">Nama Produk</p>
+                    <div class="list-group data-list"><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 100g</span><span class="text-muted">12 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 200g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 400g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 900g</span><span class="text-muted">12 Agustus 2023</span></div></div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span>Galeri Pasar KotaGEDE YIA</span><img src="assets/img/kotagede.png" alt="Icon" class="card-header-icon" style="height:22px;"></div>
+                <div class="card-body">
+                    <p class="section-subtitle">Produk Lolos Kurasi</p><p class="info-text-dashboard">Produk yang lolos kurasi markethub dapat diikutkan pada fasilitasi pemasaran di Galeri Kotagede (Bandara)</p>
+                    <p class="section-subtitle mt-3">Nama Produk</p>
+                    <div class="list-group data-list"><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 100g</span><span class="text-muted">12 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 200g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 400g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 900g</span><span class="text-muted">12 Agustus 2023</span></div></div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span>Free Ongkir</span><img src="assets/img/gratisonkir.png" alt="Icon" class="card-header-icon"></div>
+                <div class="card-body">
+                    <p class="section-subtitle">Pengajuan Free Ongkir</p><div class="dashed-box">+</div>
+                    <p class="section-subtitle mt-4">Riwayat Transaksi Ongkir</p>
+                    <div class="list-group data-list" style="max-height: 200px; overflow-y: auto;"><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 100g</span><span class="text-muted">12 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 200g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 400g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 900g</span><span class="text-muted">12 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 100g</span><span class="text-muted">12 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 200g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 400g</span><span class="text-muted">10 Agustus 2023</span></div><div class="list-group-item d-flex justify-content-between align-items-center"><span>Kopi 900g</span><span class="text-muted">12 Agustus 2023</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div> 
+</div>
+
+</body>
+</html>
